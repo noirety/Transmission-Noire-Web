@@ -1,0 +1,92 @@
+.settings {
+    display: grid;
+    gap: 14px;
+    padding: 14px 16px 0;
+}
+
+.settingsRows {
+    border: 1px solid var(--mobile-rule);
+    border-radius: 12px;
+    background: var(--mobile-surface);
+}
+
+.settingsGroup > h3 {
+    margin: 0 0 6px 2px;
+    color: var(--mobile-soft-ink);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.settingsRows {
+    overflow: hidden;
+}
+
+.settingsRows > [data-switch-field],
+.settingsAction {
+    min-height: 50px;
+    padding: 8px 12px;
+}
+
+.settingsAction {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+
+.settingsRows > :nth-child(n + 2) {
+    border-top: 1px solid var(--mobile-rule);
+}
+
+.settingsAction:active:not(:disabled) {
+    background: var(--mobile-selected);
+}
+
+.settingsAction:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.settingsRows .settingsAction:focus-visible {
+    outline-offset: -3px;
+}
+
+.settingsLabel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow-wrap: anywhere;
+}
+
+.settingsLabel > span:last-child {
+    font-weight: normal;
+}
+
+.settingsIcon {
+    display: grid;
+    flex: 0 0 30px;
+    height: 30px;
+    place-items: center;
+    border-radius: 8px;
+    background: var(--mobile-selected);
+    color: var(--mobile-accent);
+    font-size: 16px;
+    line-height: 1;
+}
+
+.settingsArrow,
+.settingsDetail {
+    flex: none;
+    color: var(--mobile-soft-ink);
+}
+
+.settingsDetail {
+    font-size: 13px;
+}

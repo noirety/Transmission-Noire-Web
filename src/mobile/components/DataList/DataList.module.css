@@ -1,0 +1,11 @@
+.dataList {
+    overflow-wrap: anywhere;
+}
+
+.dataList :global(.adm-list-item-content-main) {
+    min-width: 0;
+}
+
+.dataList :global(.adm-list-item-description) {
+    overflow-wrap: anywhere;
+}

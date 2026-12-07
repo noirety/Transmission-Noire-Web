@@ -1,0 +1,119 @@
+.transferBottom {
+    --transfer-footer-height: 42px;
+    flex: none;
+    max-height: calc(34.3% + var(--transfer-footer-height) + 22px);
+}
+
+.transferListFooter {
+    display: flex;
+    flex: none;
+    align-items: center;
+    min-height: var(--transfer-footer-height);
+    padding-inline: 10px;
+    gap: 8px;
+    border-top: 1px solid var(--line);
+}
+
+.transferDetailToggle {
+    flex: none;
+}
+
+.transferListFooter .transferDetailToggle:global(.ant-btn) :global(.anticon) {
+    font-size: 21px;
+}
+
+.transferListFooter .transferDetailToggle:not(:disabled) {
+    color: var(--accent);
+}
+
+.transferBottom .transferListFooter > .transferDetailTabs {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+}
+
+.transferBottom .transferListFooter > .transferDetailTabs::before {
+    content: none;
+}
+
+.transferDetailTabs :global(.ant-tabs-nav-list) {
+    align-items: center;
+    padding: 2px;
+    border-radius: 7px;
+    background: var(--soft);
+}
+
+.transferDetailTabs :global(.ant-tabs-tab) {
+    min-height: 26px;
+    padding: 3px 9px;
+    border-radius: 5px;
+}
+
+.transferDetailTabs :global(.ant-tabs-tab):not(:global(.ant-tabs-tab-disabled)):hover {
+    background: var(--hover);
+}
+
+.transferDetailTabs :global(.ant-tabs-tab-active):not(:global(.ant-tabs-tab-disabled)) {
+    background: var(--selected);
+}
+
+.transferDetailTabs :global(.ant-tabs-tab-active):not(:global(.ant-tabs-tab-disabled)):hover {
+    background: var(--selected-hover);
+}
+
+.transferDetailTabs :global(.ant-tabs-tab-active):not(:global(.ant-tabs-tab-disabled)) :global(.ant-tabs-tab-btn) {
+    color: var(--accent-ink);
+    text-shadow: none;
+}
+
+.transferDetailTabs :global(.ant-tabs-ink-bar) {
+    display: none;
+}
+
+.tablePagination {
+    flex: none;
+    min-width: 0;
+    max-width: 64%;
+    padding-block: 4px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.tablePagination :global(.ant-pagination) {
+    width: max-content;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+.tablePagination :global(.ant-pagination-total-text) {
+    color: var(--muted);
+}
+
+.transferBottom > :global(.ant-tabs-content-holder) {
+    display: flex;
+    flex: 0 1 auto;
+    overflow: hidden;
+}
+
+.transferBottom.collapsed > :global(.ant-tabs-content-holder) {
+    display: none;
+}
+
+.transferBottom :global(.ant-tabs-content),
+.transferBottom :global(.ant-tabs-tabpane-active) {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+}
+
+.transferBottom :global(.ant-tabs-tabpane-active) {
+    flex-direction: column;
+}
+
+@media (max-width: 760px) {
+    .transferListFooter {
+        padding-inline: 5px;
+        gap: 4px;
+    }
+}

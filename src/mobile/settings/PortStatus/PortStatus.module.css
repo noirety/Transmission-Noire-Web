@@ -1,0 +1,87 @@
+.portTest {
+    display: grid;
+    gap: 10px;
+    padding: 10px 12px 12px;
+    border: 1px solid var(--mobile-rule);
+    border-radius: 10px;
+    background: var(--mobile-surface);
+}
+
+.portTestHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.portTestHeader h3 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.portTestHeader :global(.adm-button) {
+    flex: none;
+    white-space: nowrap;
+}
+
+.portTestResults {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr));
+    gap: 8px;
+    margin: 0;
+}
+
+.portTestResult {
+    display: grid;
+    align-content: start;
+    gap: 5px;
+    min-width: 0;
+    padding: 8px 10px;
+    border-radius: 7px;
+    background: var(--mobile-canvas);
+    font-size: 12px;
+}
+
+.portTestResult dt {
+    font-weight: 650;
+}
+
+.portTestResult dd {
+    margin: 0;
+}
+
+.portTestResult small {
+    display: block;
+    margin-top: 4px;
+    color: var(--mobile-soft-ink);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.portTestStatus {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--mobile-soft-ink);
+}
+
+.portTestStatus::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    flex: none;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.portTestStatus[data-status='pending'] {
+    color: var(--theme-info);
+}
+
+.portTestStatus[data-status='open'] {
+    color: var(--mobile-green);
+}
+
+.portTestStatus[data-status='closed'] {
+    color: var(--mobile-red);
+}

@@ -1,0 +1,15 @@
+.switchLine {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 36px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 760px) {
+    .switchLine {
+        min-height: 34px;
+    }
+}

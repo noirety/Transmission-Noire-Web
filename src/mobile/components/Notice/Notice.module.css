@@ -1,0 +1,13 @@
+.notice {
+    margin: 10px 14px;
+    padding: 10px 12px;
+    background: var(--theme-info-bg);
+    color: var(--mobile-ink);
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.notice.danger {
+    background: var(--mobile-red-soft);
+    color: var(--mobile-red);
+}

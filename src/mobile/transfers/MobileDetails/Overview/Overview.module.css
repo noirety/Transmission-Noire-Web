@@ -1,0 +1,64 @@
+.overview {
+    display: grid;
+    gap: 10px;
+    padding: 10px 12px 0;
+}
+
+.section {
+    --adm-card-padding-inline: 0px;
+    --adm-card-header-padding-block: 7px;
+    --adm-card-body-padding-block: 0px;
+    --adm-card-header-border-width: 1px;
+    --adm-card-border-radius: 10px;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--mobile-rule);
+}
+
+.section .header {
+    padding-inline: 12px;
+    background: var(--mobile-selected);
+}
+
+.header h3 {
+    margin: 0;
+    color: var(--mobile-ink);
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.items {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1px;
+    margin: 0;
+}
+
+.items > div {
+    grid-column: span 3;
+    padding: 7px 12px;
+    overflow-wrap: anywhere;
+}
+
+.items .compact {
+    grid-column: span 2;
+}
+
+.items .wide {
+    grid-column: 1 / -1;
+}
+
+.items dt {
+    color: var(--mobile-soft-ink);
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+.items dd {
+    margin: 3px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+    user-select: text;
+}

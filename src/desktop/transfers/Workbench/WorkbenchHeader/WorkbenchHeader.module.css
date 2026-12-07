@@ -1,0 +1,90 @@
+.divider {
+    height: 17px;
+    width: 1px;
+    background: var(--line);
+    margin: 0 5px;
+    flex: none;
+}
+
+.topbar {
+    height: 60px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-inline: var(--workspace-padding) 26px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+}
+
+.addActions,
+.topActions {
+    display: flex;
+    align-items: center;
+}
+
+.addActions {
+    gap: 6px;
+}
+
+.topActions {
+    white-space: nowrap;
+}
+
+.topActions {
+    gap: 3px;
+    margin-inline-start: auto;
+}
+
+.topActions :global(.ant-btn) :global(.anticon) {
+    font-size: 18px;
+}
+
+.topbar .mobileNav {
+    display: none;
+}
+
+@media (min-width: 1550px) {
+    .topbar {
+        padding-inline-end: 34px;
+    }
+}
+
+@media (max-width: 1050px) {
+    .topbar {
+        padding-inline-end: 15px;
+    }
+}
+
+@media (max-width: 760px) {
+    .topbar .mobileNav {
+        display: inline-flex;
+    }
+
+    .topbar {
+        gap: 6px;
+        height: auto;
+        min-height: 46px;
+        flex-wrap: wrap;
+        padding: 4px 8px 4px var(--workspace-padding);
+    }
+
+    .topActions {
+        gap: 0;
+    }
+
+    .topActions :global(.ant-btn),
+    .addActions :global(.ant-btn) {
+        padding-inline: 7px;
+    }
+}
+
+@media (max-width: 430px) {
+    .topActions .divider {
+        display: none;
+    }
+
+    .topbar :global(.ant-btn) {
+        height: 29px;
+    }
+}

@@ -1,0 +1,117 @@
+.sidebar nav {
+    min-height: 0;
+    min-width: 0;
+}
+
+.sidebar {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--side);
+    color: var(--ink);
+}
+
+.brand {
+    gap: 11px;
+    height: 70px;
+    flex: none;
+    margin: 0 20px;
+    border-bottom: 1px solid var(--line);
+    font-size: 20px;
+    letter-spacing: -1px;
+    font-weight: 650;
+}
+
+.sidebar nav {
+    flex: 1;
+    overflow: auto;
+    padding: 10px 12px;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) transparent;
+}
+
+.navGroup {
+    margin-bottom: 14px;
+}
+
+.navHeading,
+.navOption {
+    border: 0;
+    background: none;
+    text-align: left;
+    width: 100%;
+    cursor: pointer;
+    color: inherit;
+    display: flex;
+    align-items: center;
+}
+
+.navHeading {
+    justify-content: space-between;
+    padding: 12px 10px 8px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.navHeading :global(.anticon) {
+    font-size: 9px;
+}
+
+.navOption {
+    gap: 12px;
+    padding: 8px 11px;
+    line-height: 18px;
+    border-radius: 5px;
+    margin: 1px 0;
+}
+
+.navOption > :global(.anticon) {
+    font-size: 15px;
+    flex: none;
+}
+
+.navOption > span:nth-child(2) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.navOption small {
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.navOption:hover {
+    background: var(--hover);
+}
+
+.navOption.active {
+    color: var(--accent-ink);
+    background: var(--selected);
+}
+
+.navOption.active small {
+    color: inherit;
+}
+
+@media (max-width: 1050px) {
+    .brand {
+        margin-inline: 14px;
+        gap: 8px;
+        font-size: 18px;
+    }
+
+    .sidebar nav {
+        padding-inline: 8px;
+    }
+}
+
+@media (max-width: 760px) {
+    .brand {
+        margin-inline: 20px;
+    }
+}

@@ -1,0 +1,78 @@
+.control {
+    position: relative;
+    min-width: 0;
+}
+
+.control:has(.arrow) > :global(.adm-input) {
+    padding-inline-end: 44px;
+}
+
+.control > :global(.adm-input) > :global(.adm-input-element) {
+    appearance: none;
+    border-radius: 0;
+    background: transparent;
+}
+
+.control > :global(.adm-input):has(> :global(.adm-input-element:focus-visible)) {
+    outline: 2px solid var(--mobile-accent);
+    outline-offset: 2px;
+}
+
+.control > :global(.adm-input) > :global(.adm-input-element:focus-visible) {
+    outline: none;
+}
+
+.control .arrow {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: 44px;
+    padding: 0;
+    color: var(--mobile-soft-ink);
+}
+
+.control .select > span {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    text-align: start;
+}
+
+.control .select svg {
+    flex: none;
+    color: var(--mobile-soft-ink);
+}
+
+.dropdown:global(.adm-popover) {
+    --background: var(--mobile-surface);
+    --content-padding: 4px;
+}
+
+.dropdown :global(.adm-popover-inner) {
+    width: 100%;
+    max-width: none;
+}
+
+.dropdown :global(.adm-popover-arrow) {
+    /* Align with the 44px directory trigger instead of the center of a full-width button. */
+    inset-inline-start: auto !important;
+    inset-inline-end: calc((44px - var(--arrow-size)) / 2) !important;
+}
+
+.choices {
+    max-height: min(260px, 40dvh);
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.choices > :global(.adm-button) {
+    min-height: 44px;
+    padding: 8px 12px;
+    text-align: start;
+    overflow-wrap: anywhere;
+}
+
+.muted {
+    --adm-button-text-color: var(--mobile-soft-ink);
+}

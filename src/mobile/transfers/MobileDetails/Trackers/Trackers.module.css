@@ -1,0 +1,15 @@
+.trackerHeading {
+    display: grid;
+    justify-items: start;
+    gap: 5px;
+    margin: 0;
+    color: var(--mobile-ink);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.trackerAddress {
+    overflow-wrap: anywhere;
+    user-select: text;
+}

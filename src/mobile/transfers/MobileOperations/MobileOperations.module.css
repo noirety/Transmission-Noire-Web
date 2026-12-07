@@ -1,0 +1,18 @@
+.targets small {
+    color: var(--mobile-soft-ink);
+    overflow-wrap: anywhere;
+}
+
+.targets {
+    padding-left: 20px;
+    margin: 0;
+}
+
+.targets li {
+    margin: 4px 0;
+    overflow-wrap: anywhere;
+}
+
+.targets small {
+    display: block;
+}

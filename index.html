@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F2F2F3" />
+    <title>Transmission Noire</title>
+    <link rel="icon" type="image/png" href="/src/common/assets/Transmission_icon.png" />
+    <style>
+      :root[data-theme='dark'] { color-scheme: dark; }
+      .startup {
+        box-sizing: border-box;
+        min-height: 100vh;
+        padding: 22px 20px;
+        background: var(--theme-canvas, #F2F2F3);
+        color: var(--theme-text, #252527);
+        font: 15px "Segoe UI", "Microsoft YaHei UI", sans-serif;
+      }
+      .startup strong { display: block; font-size: 19px; }
+      .startup p { margin: 8px 0; }
+      .startup button { padding: 6px 12px; font: inherit; }
+    </style>
+    <script type="module" src="/src/bootstrap.js"></script>
+  </head>
+  <body style="margin: 0">
+    <div id="root">
+      <div class="startup" id="startup-error" role="alert" hidden>
+        <strong>Transmission</strong>
+        <p>界面加载失败。</p>
+        <button type="button">重新加载</button>
+      </div>
+    </div>
+  </body>
+</html>

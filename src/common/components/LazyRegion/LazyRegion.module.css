@@ -1,0 +1,40 @@
+.lazyRegionError {
+    padding: 12px;
+    color: var(--theme-text);
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-line);
+    border-radius: 8px;
+}
+
+.lazyRegionError[data-floating] {
+    position: fixed;
+    z-index: 1500;
+    inset: max(12px, env(safe-area-inset-top)) 12px auto;
+    width: fit-content;
+    max-width: calc(100% - 24px);
+    margin-inline: auto;
+    box-shadow: 0 8px 28px var(--theme-shadow);
+}
+
+.lazyRegionError p {
+    margin: 0 0 8px;
+}
+
+.lazyRegionError > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.lazyRegionError button {
+    padding: 4px 8px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+}
+
+.lazyRegionError button:disabled {
+    opacity: 0.55;
+}

@@ -1,0 +1,163 @@
+.stats {
+    display: grid;
+    gap: 14px;
+    padding: 14px 16px 0;
+}
+
+.stats {
+    font-variant-numeric: tabular-nums;
+}
+
+.statsHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.statsHeader h2 {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.3;
+}
+
+.statsConnection {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--mobile-rule);
+    border-radius: 999px;
+    padding: 4px 9px;
+    background: var(--mobile-surface);
+    color: var(--mobile-soft-ink);
+    font-size: 12px;
+}
+
+.statsConnection::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.statsConnection[data-connected='true'] {
+    color: var(--mobile-green);
+}
+
+.statsOverview,
+.statsComparison {
+    border: 1px solid var(--mobile-rule);
+    border-radius: 12px;
+    background: var(--mobile-surface);
+}
+
+.statsOverview {
+    overflow: hidden;
+}
+
+.statsRates,
+.statsServer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+}
+
+.statsRate {
+    padding: 13px clamp(10px, 3vw, 16px);
+    background: var(--mobile-selected);
+    color: var(--mobile-accent);
+}
+
+.statsRate[data-direction='up'] {
+    border-inline-start: 1px solid var(--mobile-rule);
+    background: var(--mobile-canvas);
+    color: var(--mobile-green);
+}
+
+.statsRate dt {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.statsRate dd,
+.statsServer dd {
+    margin: 4px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.statsRate strong {
+    display: block;
+    font-size: clamp(18px, 5vw, 25px);
+    line-height: 1.2;
+}
+
+.statsRate small {
+    display: block;
+    margin-top: 4px;
+    color: var(--mobile-soft-ink);
+    font-size: 11px;
+}
+
+.statsServer {
+    border-top: 1px solid var(--mobile-rule);
+}
+
+.statsServer > div {
+    padding: 10px clamp(10px, 3vw, 16px);
+}
+
+.statsServer dt {
+    color: var(--mobile-soft-ink);
+    font-size: 12px;
+}
+
+.statsServer dd {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.statsComparison {
+    overflow: hidden;
+}
+
+.statsComparison table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 12px;
+}
+
+.statsComparison th,
+.statsComparison td {
+    padding: 9px clamp(6px, 2.5vw, 14px);
+    overflow-wrap: anywhere;
+    text-align: end;
+}
+
+.statsComparison thead {
+    background: var(--mobile-selected);
+    color: var(--mobile-accent);
+}
+
+.statsComparison thead th:first-child {
+    width: 30%;
+}
+
+.statsComparison tbody tr {
+    border-top: 1px solid var(--mobile-rule);
+}
+
+.statsComparison th[scope='row'] {
+    color: var(--mobile-soft-ink);
+    font-weight: 500;
+    text-align: start;
+}
+
+.statsComparison td {
+    font-weight: 600;
+}

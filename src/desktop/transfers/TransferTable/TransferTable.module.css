@@ -1,0 +1,192 @@
+.tableWrap {
+    min-height: 0;
+    min-width: 0;
+}
+
+.tableWrap {
+    flex: 1;
+    overflow: hidden;
+    border-top: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+}
+
+.tableWrap :is(
+  :global(.ant-table-wrapper),
+  :global(.ant-spin-nested-loading),
+  :global(.ant-spin-container),
+  :global(.ant-table),
+  :global(.ant-table-container),
+  :global(.ant-table-content)
+) {
+    height: 100%;
+}
+
+.tableWrap :global(.ant-table-content) {
+    /* Ant Design sets overflow-y: hidden inline when only scroll.x is given. */
+    overflow-y: auto !important;
+    overscroll-behavior-x: none;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+}
+
+.tableWrap :global(.ant-table-wrapper) :is(:global(.ant-table), :global(.ant-table-container), table),
+.tableWrap :global(.ant-table-container) table > :global(.ant-table-thead) > tr:first-child > :first-child {
+    border-start-start-radius: 0;
+}
+
+.tableWrap :global(.ant-table-thead) {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 3;
+}
+
+.tableWrap :global(.ant-table-small) :global(.ant-table-thead) :global(.ant-table-cell):not(:global(.ant-table-cell-scrollbar)),
+.tableWrap :global(.ant-table-small) :global(.ant-table-tbody) [data-row-key] > :global(.ant-table-cell) {
+    padding-inline: var(--transfer-cell-padding, 6px);
+}
+
+.tableWrap :global(.ant-table-small) :global(.ant-table-thead) :global(.ant-table-cell):not(:global(.ant-table-cell-scrollbar)) {
+    padding-block: 8px;
+}
+
+.tableWrap :global(.ant-table-small) :global(.ant-table-tbody) [data-row-key] > :global(.ant-table-cell) {
+    padding-block: 4px;
+}
+
+:where(.tableWrap) :global(.ant-table-wrapper) :global(.ant-table-thead) th {
+    font-weight: 550;
+    font-size: 12px;
+}
+
+:where(.tableWrap) :global(.ant-table-wrapper) :global(.ant-table-tbody) :global(.ant-table-cell) {
+    font-size: 12px;
+}
+
+.tableWrap :global(.ant-table-content):has(.windowedBody) {
+    overflow-anchor: none;
+}
+
+.windowedBody > [data-row-key] {
+    height: var(--transfer-row-height);
+    white-space: nowrap;
+}
+
+.windowedBody > [data-row-key] > :global(.ant-table-cell):not(:global(.ant-table-cell-fix-left), :global(.ant-table-cell-fix-right)) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tableWrap :global(.ant-table-small) .windowedBody > .rowSpacer > td {
+    padding: 0;
+    border: 0;
+}
+
+.transferStatusColumn,
+.transferMenuColumn {
+    --transfer-cell-padding: 4px;
+}
+
+.tableWrap :global(.ant-table-column-title) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.transferTableFixedWidths :global(.ant-table-content) > table {
+    /* Override Ant Design's inline 100% minimum once all columns have explicit widths. */
+    min-width: 0 !important;
+}
+
+.transferTableFixedWidths :global(.ant-table-placeholder) :global(.ant-table-expanded-row-fixed) {
+    max-width: 100%;
+}
+
+.transferTableEmpty :global(.ant-table-content) > table,
+.transferTableEmpty :global(.ant-table-placeholder) {
+    height: 100%;
+}
+
+.rowIndex {
+    color: var(--muted);
+}
+
+.rowIndex {
+    font-size: 11px;
+}
+
+.nameCell {
+    display: grid;
+    grid-template-columns: minmax(0, max-content);
+}
+
+.nameCell button {
+    display: block;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-weight: 600;
+    text-align: left;
+    padding: 1px 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.nameCell button:hover {
+    color: var(--accent);
+}
+
+.nameCell small {
+    color: var(--muted);
+    font-size: 10px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.locationCell:global(.ant-typography) {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.locationCell > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.locationCell > button {
+    flex: none;
+}
+
+.transferStatus {
+    max-width: 100%;
+}
+
+.warn {
+    color: var(--warning);
+}
+
+.progressCell {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.progressCell small {
+    min-width: 32px;
+    text-align: right;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.tableWrap :global(.ant-empty) {
+    padding: 24px 0;
+}
+
+.tableWrap :global(.ant-empty-image) {
+    height: 42px;
+    color: var(--muted);
+    font-size: 32px;
+}

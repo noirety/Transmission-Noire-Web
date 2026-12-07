@@ -1,0 +1,73 @@
+.transferOptionsColumns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 385px), 1fr));
+    align-items: start;
+    gap: 8px 12px;
+}
+
+.transferOptionsStack {
+    display: grid;
+    min-width: 0;
+    gap: 8px;
+}
+
+.transferOptionGroup {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+
+.transferOptionGroup h4 {
+    margin: 0;
+    padding: 4px 10px;
+    border-radius: 5px 5px 0 0;
+    background: var(--soft);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.transferOptionRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    min-height: 32px;
+    padding: 3px 10px;
+    gap: 4px 10px;
+    border-top: 1px solid var(--line);
+}
+
+.transferOptionControls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    max-width: 100%;
+    margin-inline-start: auto;
+    gap: 6px;
+}
+
+.transferOptionControls > :is(:global(.ant-select), :global(.ant-input)) {
+    width: 132px;
+}
+
+.transferOptionControls > :is(:global(.ant-input-number), :global(.ant-input-number-affix-wrapper)) {
+    width: 104px;
+}
+
+.transferOptionControls :global(.ant-input-number-suffix) {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.transferOptionsFooter {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 7px;
+    padding: 5px 0 2px;
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+}

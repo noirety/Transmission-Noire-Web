@@ -1,0 +1,38 @@
+.columnResizeHandle {
+    position: absolute;
+    z-index: 2;
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: 8px;
+    cursor: col-resize;
+    touch-action: none;
+    user-select: none;
+}
+
+.columnResizeHandle.startEdge {
+    inset-inline: 0 auto;
+}
+
+.columnResizeHandle::after {
+    position: absolute;
+    inset-block: 8px;
+    inset-inline-end: 0;
+    inline-size: 1px;
+    background: var(--line);
+    content: '';
+    pointer-events: none;
+}
+
+.columnResizeHandle.startEdge::after {
+    inset-inline: 0 auto;
+}
+
+.columnResizeHandle:is(:hover, :focus-visible, [data-resizing])::after {
+    inline-size: 2px;
+    background: var(--accent);
+}
+
+.columnResizeHandle[data-resizing]::after {
+    inset-block: 0;
+    transform: translateX(var(--column-resize-offset, 0px));
+}

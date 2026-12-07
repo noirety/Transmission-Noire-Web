@@ -1,0 +1,14 @@
+.dialog:global(.ant-modal) :global(.ant-modal-body) {
+    max-height: calc(90dvh - 115px);
+    overflow: auto;
+}
+
+.dialog:global(.ant-modal) :global(.ant-modal-header) {
+    margin-bottom: 16px;
+}
+
+@media (max-width: 760px) {
+    .dialog:global(.ant-modal) {
+        top: 12px;
+    }
+}

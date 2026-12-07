@@ -1,0 +1,61 @@
+.detailContent :global(.adm-list) :global(.adm-list-item-description) {
+    user-select: text;
+}
+
+.detailPage[data-mobile-page] {
+    height: min(100vh, calc(92vh + 10px));
+    height: min(100dvh, calc(92dvh + 10px));
+    max-height: none;
+}
+
+.detailPage > [data-page-scroll] {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding-bottom: 0;
+}
+
+.detailHeader,
+.detailPage > [data-page-scroll] > :global(.adm-tabs) {
+    flex: none;
+}
+
+.detailContent {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior-y: contain;
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+}
+
+.detailHeader {
+    max-height: 50%;
+    overflow-y: auto;
+    padding: 14px 16px;
+    background: var(--mobile-surface);
+}
+
+.detailHeader h2 {
+    font-size: inherit;
+    font-weight: normal;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    margin: 0 0 8px;
+}
+
+.detailHeader > div:not([role='progressbar']) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    color: var(--mobile-soft-ink);
+}
+
+.detailHeader :global(.adm-button) {
+    margin-inline-start: auto;
+}
+
+.detailHeader :global(.adm-progress-bar) {
+    --track-color: var(--mobile-rule);
+}

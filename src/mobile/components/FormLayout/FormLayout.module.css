@@ -1,0 +1,42 @@
+.form > [data-notice] {
+    margin: 0;
+}
+
+.form {
+    display: grid;
+    gap: 14px;
+    padding: 14px 16px;
+}
+
+.stack {
+    display: grid;
+    gap: 7px;
+    min-width: 0;
+}
+
+.stack h3 {
+    font-size: 15px;
+    margin: 0 0 2px;
+}
+
+.stack p,
+.form p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.inline {
+    display: flex;
+    align-items: start;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.inline > * {
+    flex: 1;
+    min-width: 105px;
+}
+
+[data-mobile-page] .form :global(.adm-selector) {
+    --gap: 8px;
+}

@@ -1,0 +1,36 @@
+.panels {
+    display: grid;
+    min-width: 0;
+}
+
+.panel {
+    grid-area: 1 / 1;
+    min-width: 0;
+}
+
+.panel[aria-hidden='true'] {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.filePanel {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    contain: size;
+}
+
+.filePanel > button {
+    flex: none;
+}
+
+.filePanel:not(:has(.fileSummary)) > button {
+    flex: 1;
+}
+
+.fileSummary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}

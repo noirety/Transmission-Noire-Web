@@ -1,0 +1,63 @@
+.fileLine {
+    display: flex;
+    align-items: center;
+}
+
+.fileLine small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.fileLine {
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.fileTree :global(.ant-tree-node-content-wrapper) {
+    min-width: 0;
+}
+
+.fileLine > :global(.anticon),
+.fileActions {
+    flex: none;
+}
+
+.fileName {
+    flex: 1 1 12ch;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.fileLine small {
+    white-space: nowrap;
+}
+
+.fileActions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-inline-start: auto;
+}
+
+.filePriority {
+    display: inline-flex;
+}
+
+.filePriority :global(.ant-btn) {
+    padding-inline: 6px;
+}
+
+.filePriority :global(.ant-btn):not(:first-child) {
+    margin-inline-start: -1px;
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+}
+
+.filePriority :global(.ant-btn):not(:last-child) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+}
+
+.filePriority :global(.ant-btn):is([aria-pressed='true'], :hover, :focus-visible) {
+    z-index: 1;
+}

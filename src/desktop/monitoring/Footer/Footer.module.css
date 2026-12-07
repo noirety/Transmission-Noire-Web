@@ -1,0 +1,188 @@
+.footerActions {
+    display: flex;
+    align-items: center;
+}
+
+.statusBar {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 5px 8px;
+    padding: 5px 16px;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+    z-index: 2;
+}
+
+.footerInfo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: inherit;
+    max-width: 100%;
+    gap: inherit;
+}
+
+.footerServerDot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-inline-end: 5px;
+    vertical-align: 1px;
+    border-radius: 50%;
+    background: var(--warning);
+}
+
+.footerServerDot.online {
+    background: var(--success);
+}
+
+.footerGroup {
+    display: flex;
+    align-items: center;
+    max-width: 100%;
+    min-height: 28px;
+    padding: 3px 8px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--soft);
+}
+
+.footerTransfer {
+    flex: none;
+    gap: 8px;
+    font-variant-numeric: tabular-nums;
+}
+
+.footerDown {
+    --direction-color: var(--download);
+}
+
+.footerUp {
+    --direction-color: var(--upload);
+}
+
+.footerDirection {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 4px;
+    color: var(--direction-color);
+    font-size: 12px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.footerMetrics {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    row-gap: 2px;
+    min-width: 0;
+    margin: 0;
+}
+
+.footerMetric {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    padding-inline: 7px;
+    white-space: nowrap;
+}
+
+.footerMetric:first-child {
+    padding-inline-start: 0;
+}
+
+.footerMetric:last-child {
+    padding-inline-end: 0;
+}
+
+.footerMetric + .footerMetric {
+    border-inline-start: 1px solid var(--line);
+}
+
+.footerMetric dt {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.footerMetric dd {
+    margin: 0;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.footerTransfer .footerMetric {
+    min-width: 0;
+}
+
+.footerTransfer .footerMetric dd {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.footerTransfer .footerMetric:first-child {
+    padding-inline-end: 4px;
+}
+
+.footerTransfer .footerMetric + .footerMetric {
+    padding-inline-start: 5px;
+}
+
+.footerTransfer .footerMetric:first-child dd {
+    display: flex;
+    gap: 4px;
+    color: var(--direction-color);
+}
+
+.footerTransfer .footerMetric:first-child dd > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.activeRate {
+    flex: none;
+    inline-size: 10ch;
+}
+
+.footerActions {
+    gap: 3px;
+}
+
+@media (max-width: 760px) {
+    .statusBar {
+        justify-content: center;
+        padding: 4px 8px;
+        gap: 4px 6px;
+    }
+}
+
+@media (max-width: 430px) {
+    .footerActions :global(.ant-btn) {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 560px) {
+    .footerTransfer {
+        justify-content: center;
+        gap: 6px;
+        padding-inline: 6px;
+    }
+
+    .footerMetric {
+        gap: 3px;
+        padding-inline: 5px;
+    }
+
+    .footerActions {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}

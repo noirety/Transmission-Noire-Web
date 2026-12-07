@@ -1,0 +1,31 @@
+.addList {
+    padding: 0;
+    list-style: none;
+    max-height: 160px;
+    overflow: auto;
+}
+
+.addList li {
+    padding: 5px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.addList li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.truncate {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.addList small {
+    width: 100%;
+    color: var(--danger);
+}

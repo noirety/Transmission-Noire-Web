@@ -1,0 +1,95 @@
+.shell {
+    height: 100dvh;
+    min-height: 510px;
+    display: grid;
+    grid-template-columns: 214px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    background: var(--bg);
+}
+
+.expanded {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+}
+
+.desktopNav,
+.workspace,
+.workspace > main,
+.transfers {
+    min-height: 0;
+    min-width: 0;
+}
+
+.desktopNav {
+    border-inline-end: 1px solid var(--line);
+}
+
+.workspace {
+    --workspace-padding: 8px;
+    display: flex;
+    flex-direction: column;
+}
+
+.workspace > main {
+    padding: var(--workspace-padding);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+    overflow: auto;
+}
+
+.transfers {
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--paper);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 240px;
+}
+
+@media (min-width: 1550px) {
+    .shell {
+        grid-template-columns: 238px minmax(0, 1fr);
+    }
+
+    .workspace {
+        --workspace-padding: 10px;
+    }
+}
+
+@media (max-width: 1050px) {
+    .shell {
+        grid-template-columns: 180px minmax(0, 1fr);
+    }
+
+    .workspace {
+        --workspace-padding: 6px;
+    }
+
+    .workspace > main {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 760px) {
+    .shell {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 450px;
+    }
+
+    .desktopNav {
+        display: none;
+    }
+
+    .workspace {
+        --workspace-padding: 5px;
+    }
+
+    .workspace > main {
+        gap: 9px;
+    }
+}

@@ -1,0 +1,14 @@
+.filePath {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 10px 16px 0;
+    gap: 8px;
+}
+
+.filePath span {
+    flex: 1;
+    min-width: 60px;
+    overflow-wrap: anywhere;
+    color: var(--mobile-soft-ink);
+}

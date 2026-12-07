@@ -1,0 +1,68 @@
+.filterSearch {
+    --height: 44px;
+    --border-radius: 9px;
+    --background: var(--mobile-surface);
+    --placeholder-color: var(--mobile-soft-ink);
+}
+
+.filterGroup {
+    gap: 8px;
+}
+
+.filterGroup + .filterGroup {
+    padding-top: 12px;
+    border-top: 1px solid var(--mobile-rule);
+}
+
+[data-mobile-page] .filterOptions {
+    --color: var(--mobile-surface);
+    --checked-color: var(--mobile-selected);
+    --text-color: var(--mobile-ink);
+    --checked-text-color: var(--mobile-accent);
+    --border: 1px solid var(--mobile-rule);
+    --checked-border: 1px solid var(--mobile-accent);
+    --border-radius: 9px;
+    --padding: 8px 11px;
+}
+
+.filterOptions :global(.adm-selector-item) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    height: 100%;
+    font-size: 13px;
+    text-align: start;
+}
+
+.filterOptions :global(.adm-selector-item-description) {
+    min-width: 22px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: var(--mobile-canvas);
+    color: var(--mobile-soft-ink);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+.filterOptions [aria-selected='true'] :global(.adm-selector-item-description) {
+    background: var(--mobile-surface);
+    color: var(--mobile-accent);
+}
+
+.filterTrackers :global(.adm-selector-item) {
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    align-content: center;
+    gap: 4px;
+    text-align: center;
+}
+
+.filterTrackerAddress {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

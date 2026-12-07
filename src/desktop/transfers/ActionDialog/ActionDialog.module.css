@@ -1,0 +1,102 @@
+.body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.targetPanel {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper);
+}
+
+.targetHeader {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--line);
+    background: var(--side);
+    color: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.targetHeader h2 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.targets {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    max-height: min(320px, 44dvh);
+    overflow: auto;
+}
+
+.targets li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 8px 12px;
+}
+
+.targets li + li {
+    border-top: 1px solid var(--line);
+}
+
+.targetInfo {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.targetName {
+    font-weight: 500;
+}
+
+.targetInfo small {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.targets .status {
+    flex-shrink: 0;
+    max-width: 50%;
+    margin-inline-end: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    text-align: end;
+}
+
+.targetPanel > p,
+.summaryPlaceholder {
+    margin: 0;
+    padding: 8px 12px;
+    background: var(--soft);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 18px;
+}
+
+.targetPanel > p[role='status'],
+.summaryPlaceholder {
+    min-height: 35px;
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.targetPanel > p + p {
+    padding-top: 0;
+}
+
+.options > :global(.ant-form-item):last-child {
+    margin-bottom: 0;
+}

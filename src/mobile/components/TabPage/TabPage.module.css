@@ -1,0 +1,13 @@
+.tabPage {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior-y: contain;
+    padding: 0 env(safe-area-inset-right) 14px env(safe-area-inset-left);
+    border-top: 1px solid var(--mobile-rule);
+    background: var(--mobile-canvas);
+}
+
+.tabPage :global(.adm-button) {
+    min-height: 42px;
+}

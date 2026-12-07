@@ -1,0 +1,133 @@
+.trackerRow {
+    max-inline-size: 1120px;
+    margin: 8px 0;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--paper);
+}
+
+.trackerHeading {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 8px;
+    margin: 0 0 8px;
+}
+
+.trackerHeading :global(.ant-tag) {
+    margin-inline-end: 0;
+}
+
+.trackerAddress {
+    overflow-wrap: anywhere;
+    font-weight: 600;
+    user-select: text;
+}
+
+.trackerRow dl,
+.trackerRow dd {
+    margin: 0;
+}
+
+.trackerRow dt {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.trackerPanels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 10px;
+}
+
+.trackerPanel {
+    min-width: 0;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--soft);
+}
+
+.trackerAnnounce {
+    background: var(--side);
+}
+
+.trackerPanelHeading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    min-height: 22px;
+    margin-bottom: 6px;
+}
+
+.trackerPanelHeading h5 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.trackerPanelHeading :global(.ant-tag) {
+    margin-inline-end: 0;
+}
+
+.trackerTiming {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 12px;
+}
+
+.trackerTiming > div:not(.trackerResult) dd {
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.trackerNextAnnounce {
+    color: var(--accent-ink);
+}
+
+.trackerResult {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 8px;
+    padding-top: 6px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+}
+
+.trackerResult dd {
+    overflow-wrap: anywhere;
+}
+
+.trackerAnnounce .trackerResult {
+    padding: 5px 8px;
+    border: 1px solid var(--line);
+    border-inline-start: 3px solid var(--accent);
+    border-radius: 4px;
+    background: var(--paper);
+    font-weight: 600;
+}
+
+.trackerAnnounce .trackerResult dt {
+    color: var(--accent-ink);
+}
+
+.trackerMetadata {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px 18px;
+    padding-top: 7px;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.trackerMetadata > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 5px;
+}

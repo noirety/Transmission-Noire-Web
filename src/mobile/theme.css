@@ -1,0 +1,40 @@
+:root[data-interface='mobile'] {
+    color-scheme: light;
+    --mobile-canvas: var(--theme-canvas);
+    --mobile-surface: var(--theme-surface);
+    --mobile-ink: var(--theme-text);
+    --mobile-soft-ink: var(--theme-muted);
+    --mobile-rule: var(--theme-line);
+    --mobile-accent: var(--theme-primary);
+    --mobile-selected: var(--theme-selected);
+    --mobile-green: var(--theme-success);
+    --mobile-red: var(--theme-danger);
+    --mobile-red-soft: var(--theme-danger-bg);
+    --adm-color-primary: var(--mobile-accent);
+    --adm-color-success: var(--theme-success);
+    --adm-color-warning: var(--theme-warning);
+    --adm-color-danger: var(--theme-danger);
+    --adm-color-wathet: var(--mobile-selected);
+    --adm-color-background: var(--mobile-surface);
+    --adm-color-text: var(--mobile-ink);
+    --adm-color-text-secondary: var(--mobile-soft-ink);
+    --adm-color-weak: var(--mobile-soft-ink);
+    --adm-color-light: var(--theme-control-border);
+    --adm-color-border: var(--mobile-rule);
+    --adm-color-box: var(--mobile-canvas);
+    --adm-color-text-light-solid: var(--theme-on-solid);
+    --adm-font-family: 'Inter', 'Segoe UI', 'Microsoft YaHei UI', -apple-system, sans-serif;
+    background: var(--mobile-canvas);
+}
+
+:root[data-interface='mobile'][data-prefers-color-scheme='dark'] {
+    color-scheme: dark;
+}
+
+html[data-interface='mobile'] body {
+    margin: 0;
+    overflow: hidden;
+    background: var(--mobile-canvas);
+    color: var(--mobile-ink);
+    font-family: var(--adm-font-family);
+}

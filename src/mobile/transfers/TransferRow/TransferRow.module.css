@@ -1,0 +1,194 @@
+.transfer {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid var(--mobile-rule);
+}
+
+.transfer:last-child {
+    border-bottom: 0;
+}
+
+.transferMain {
+    display: grid;
+    gap: 5px;
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    padding: 7px 0;
+    text-align: left;
+    font: inherit;
+}
+
+.transferHeading {
+    display: flex;
+    align-items: baseline;
+    min-width: 0;
+}
+
+.transferIndex {
+    flex: none;
+    margin-inline-end: 4px;
+    font-size: 11px;
+    color: var(--mobile-soft-ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.transferName {
+    flex: 1;
+    min-width: 0;
+    font-weight: 630;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+
+.transferMeta,
+.transferTrackers {
+    font-size: 12px;
+    color: var(--mobile-soft-ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.transferTrackers {
+    max-width: 40%;
+    margin-inline-start: 8px;
+    text-align: right;
+}
+
+.transferProgress {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) 46px;
+    gap: 8px;
+    align-items: center;
+    color: var(--mobile-soft-ink);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.transferPercent {
+    text-align: right;
+}
+
+.transferProgress :global(.adm-progress-bar) {
+    --track-width: 4px;
+    --fill-color: var(--theme-info);
+    --track-color: var(--mobile-rule);
+}
+
+.transferProgress[data-status='seeding'] :global(.adm-progress-bar) {
+    --fill-color: var(--mobile-green);
+}
+
+.transferProgress[data-status='verifying'] :global(.adm-progress-bar) {
+    --fill-color: var(--theme-warning);
+}
+
+.transferProgress[data-status='idle'] :global(.adm-progress-bar) {
+    --fill-color: var(--mobile-soft-ink);
+}
+
+.transferProgress[data-status='error'] :global(.adm-progress-bar) {
+    --fill-color: var(--mobile-red);
+}
+
+.transferFooter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+    font-size: 12px;
+    color: var(--mobile-soft-ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.transferMetricRow {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.transferMetrics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 3px 10px;
+    min-width: 0;
+}
+
+.transferMetrics > span,
+.transferAdded {
+    white-space: nowrap;
+}
+
+.transferAdded {
+    margin-inline-start: auto;
+}
+
+.transferRates {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+    font-size: 11px;
+}
+
+.transferRates > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.transferState {
+    font-weight: 630;
+    white-space: nowrap;
+}
+
+.transferState[data-status='downloading'] {
+    color: var(--theme-info);
+}
+
+.transferState[data-status='seeding'] {
+    color: var(--mobile-green);
+}
+
+.transferState[data-status='verifying'] {
+    color: var(--theme-warning);
+}
+
+.transferState[data-status='error'] {
+    color: var(--mobile-red);
+}
+
+.rowMore {
+    flex: none;
+    align-self: center;
+    width: 32px;
+    height: 44px;
+    padding: 0;
+    margin-left: 2px;
+    font-size: 24px;
+    color: var(--mobile-soft-ink);
+}
+
+.moreIcon {
+    transform: rotate(90deg);
+}
+
+.rowSelect {
+    flex: none;
+    width: 42px;
+    display: flex;
+    align-items: center;
+}
+
+.rowSelect :global(.adm-checkbox) {
+    min-height: 44px;
+    min-width: 40px;
+}

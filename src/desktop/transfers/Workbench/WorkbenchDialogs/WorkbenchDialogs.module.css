@@ -1,0 +1,19 @@
+.dialogLoading {
+    position: fixed;
+    inset-inline-end: 16px;
+    inset-block-end: 16px;
+    z-index: 1201;
+    pointer-events: none;
+}
+
+.dialogLoading > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 2px 10px var(--menu-shadow);
+}

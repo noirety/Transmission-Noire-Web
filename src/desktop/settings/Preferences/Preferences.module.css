@@ -1,0 +1,16 @@
+.formScroll {
+    height: min(520px, 55dvh);
+    overflow: auto;
+    padding: 2px 8px 2px 1px;
+}
+
+.formScroll:is([data-section='network'], [data-section='locations']) {
+    height: min(410px, 55dvh);
+}
+
+.diagnostic {
+    padding: 12px;
+    border-radius: 6px;
+    background: var(--soft);
+    margin: 8px 0;
+}

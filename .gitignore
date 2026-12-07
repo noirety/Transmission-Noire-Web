@@ -1,0 +1,9 @@
+.idea/
+dist/
+node_modules/
+.env
+.env.*
+*.torrent
+
+# Original screenshot contains local data.
+/docs/transmission首页.png

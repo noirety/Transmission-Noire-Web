@@ -1,0 +1,68 @@
+.field {
+    display: grid;
+    gap: 7px;
+    min-width: 0;
+}
+
+.field label,
+.fieldLabel,
+.switch span {
+    font-weight: 580;
+}
+
+.field input,
+.field select,
+.field .dropdownControl,
+.field :global(.adm-input),
+.field :global(.adm-text-area) {
+    min-height: 44px;
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--mobile-rule);
+    background: var(--mobile-surface);
+    color: var(--mobile-ink);
+    font: inherit;
+}
+
+.field :global(.adm-input),
+.field :global(.adm-text-area),
+.field select,
+.field .dropdownControl,
+.field > input {
+    padding: 8px 10px;
+}
+
+.field :global(.adm-input) input,
+.field :global(.adm-text-area) textarea {
+    min-height: 23px;
+    border: 0;
+    outline-offset: 0;
+}
+
+.field :global(.adm-input),
+.field :global(.adm-text-area) {
+    --font-size: 16px;
+}
+
+.field > input,
+.field select,
+.field .dropdownControl {
+    font-size: 16px;
+}
+
+.field small {
+    color: var(--mobile-soft-ink);
+    overflow-wrap: anywhere;
+}
+
+.switch {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 13px;
+}
+
+.switch :global(.adm-switch) {
+    flex: none;
+}

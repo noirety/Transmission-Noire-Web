@@ -1,0 +1,88 @@
+.commandButtons,
+.commandMeta,
+.listTitle {
+    display: flex;
+    align-items: center;
+}
+
+.listHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px 14px;
+    padding: 10px 14px;
+}
+
+.listTitle {
+    gap: 9px;
+    white-space: nowrap;
+}
+
+.listTitle h1 {
+    font-size: 17px;
+    letter-spacing: -0.035em;
+    margin: 0;
+    font-weight: 650;
+}
+
+.listTitle > span {
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    border-radius: 4px;
+    color: var(--muted);
+    background: var(--soft);
+    border: 1px solid var(--line);
+    padding: 1px 6px;
+}
+
+.listHead .search {
+    width: auto;
+    flex: 1 1 155px;
+    max-width: 248px;
+    margin-inline-start: auto;
+}
+
+.search :global(.anticon) {
+    color: var(--muted);
+}
+
+.commandButtons,
+.commandMeta {
+    flex-wrap: wrap;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.commandMeta {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.commandMeta > span {
+    padding: 0 5px;
+}
+
+@media (max-width: 760px) {
+    .listHead {
+        padding: 10px 8px;
+        gap: 6px;
+    }
+
+    .listTitle {
+        gap: 4px;
+    }
+
+    .listTitle h1 {
+        font-size: 14px;
+    }
+
+    .commandButtons {
+        gap: 1px;
+    }
+}
+
+@media (max-width: 430px) {
+    .commandMeta :global(.ant-btn) {
+        font-size: 11px;
+    }
+}
