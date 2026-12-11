@@ -5,10 +5,9 @@ import {useWorkspace} from '../../../common/workspace/WorkspaceContext.jsx'
 import {MobilePage} from '../../components/MobilePage/MobilePage.jsx'
 import formStyles from '../../components/FormLayout/FormLayout.module.css'
 
-export default function MobileMenu({title, close, items, hidden}) {
+export default function MobileMenu({title, close, items}) {
     const {t} = useWorkspace()
     const [expandedKeys, setExpandedKeys] = useState([])
-    if (hidden) return null
 
     const queueItems = items.filter(({key}) => queueActions.includes(key))
 

@@ -2,7 +2,7 @@ import {useState} from 'react'
 import {rpc} from '../api/workspaceRequests.js'
 import {useWorkspace} from '../workspace/WorkspaceContext.jsx'
 import {eligible} from './transferActions.js'
-import {confirmTransferAction, readTransferResults} from './transferResults.js'
+import {confirmTransferAction, isSuccessfulTransferResult, readTransferResults} from './transferResults.js'
 
 export function useTransferActionResults(action, targets, close) {
     const {rows, write} = useWorkspace()
@@ -15,7 +15,7 @@ export function useTransferActionResults(action, targets, close) {
     const hasPending = !!results?.some(({state}) => state === 'pending')
 
     function applyResults(next) {
-        if (action === 'labels' && targets.length === 1 && next[0]?.state === 'confirmed') {
+        if (targets.length === 1 && isSuccessfulTransferResult(next[0])) {
             close()
             return
         }

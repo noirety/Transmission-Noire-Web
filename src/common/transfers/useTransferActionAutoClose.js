@@ -1,12 +1,12 @@
 import {useEffect, useState} from 'react'
+import {isSuccessfulTransferResult} from './transferResults.js'
 
-const successfulStates = new Set(['confirmed', 'submitted', 'verifying', 'announce_observed'])
 const autoCloseSeconds = 2
 
 export function useTransferActionAutoClose({results, targetCount, busy, close}) {
     const [secondsLeft, setSecondsLeft] = useState(autoCloseSeconds)
     const autoClose = !busy && targetCount > 1 &&
-        results?.length === targetCount && results.every(({state}) => successfulStates.has(state))
+        results?.length === targetCount && results.every(isSuccessfulTransferResult)
 
     useEffect(() => {
         if (!autoClose) return

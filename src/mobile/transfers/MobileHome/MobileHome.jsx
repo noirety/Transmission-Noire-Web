@@ -110,8 +110,7 @@ export default function MobileHome({openDesktop}) {
         if (!ready || busy || !targets.length) return
         const needsInput = requiresTransferActionInput(key)
         if (!singleSelected || targets.length !== 1 || needsInput) {
-            const replaceMenu = fromMenu && (!needsInput || (key === 'labels' && targets.length === 1))
-            openOperation({key, ids: targets.map((row) => row.hash_string), global}, replaceMenu)
+            openOperation({key, ids: targets.map((row) => row.hash_string), global}, fromMenu)
             return
         }
 
@@ -288,8 +287,8 @@ export default function MobileHome({openDesktop}) {
                 <Operations action={operation.key} targetIds={operation.ids} global={operation.global}
                             close={closeOperation}/>
             </LazyRegion>}
-            {menu?.ids && <LazyRegion floating onClose={closeMenu}>
-                <Menu title={t('actions.title')} close={closeMenu} items={menuItems} hidden={!!operation}/>
+            {menu?.ids && !operation && <LazyRegion floating onClose={closeMenu}>
+                <Menu title={t('actions.title')} close={closeMenu} items={menuItems}/>
             </LazyRegion>}
         </div>
     )

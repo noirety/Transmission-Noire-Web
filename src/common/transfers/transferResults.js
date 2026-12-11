@@ -12,6 +12,12 @@ export const transferActionStateLabels = {
     skipped: 'actions.result.skipped',
 }
 
+const successfulStates = new Set(['confirmed', 'submitted', 'verifying', 'announce_observed'])
+
+export function isSuccessfulTransferResult(result) {
+    return successfulStates.has(result?.state)
+}
+
 const resultFields = {
     location: ['download_dir', 'error', 'error_string'],
     labels: ['labels'],
