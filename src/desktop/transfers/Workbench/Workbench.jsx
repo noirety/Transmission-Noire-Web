@@ -47,7 +47,8 @@ export default function Workbench({openMobile}) {
         [full, setFull] = useState(false),
         [fallback, setFallback] = useState(false)
     const magnetUsed = useRef(false)
-    const {shown, counts} = useMemo(() => filterRows(rows, filter), [rows, filter])
+    const {shown, counts: filteredCounts} = useMemo(() => filterRows(rows, filter), [rows, filter])
+    const {counts: allCounts} = useMemo(() => filterRows(rows, emptyFilter), [rows])
     const ordered = useMemo(() => sorted(shown, sort), [shown, sort])
     const currentPage = Math.min(page, Math.max(1, Math.ceil(ordered.length / pageSize)))
     if (page !== currentPage) setPage(currentPage)
@@ -208,7 +209,8 @@ export default function Workbench({openMobile}) {
         ...['all', 'none'].map(menuItem),
     ]
     const nav = (
-        <Navigation filter={filter} setFilter={changeFilter} counts={counts} mobileClose={() => setNavOpen(false)}/>
+        <Navigation filter={filter} setFilter={changeFilter} counts={{...allCounts, sites: filteredCounts.sites}}
+                    mobileClose={() => setNavOpen(false)}/>
     )
     return (
         <div className={fallback ? `${styles.shell} ${styles.expanded}` : styles.shell}>

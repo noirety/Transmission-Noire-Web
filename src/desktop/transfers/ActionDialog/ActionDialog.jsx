@@ -34,7 +34,7 @@ export default function ActionDialog({action, targets, global, close, onPresets}
     const [uploadLimit, setUploadLimit] = useState(null)
     const [labels, setLabels] = useState(targets.length === 1 ? first.labels : []),
         [mode, setMode] = useState(targets.length === 1 ? 'replace' : 'add')
-    const {affected, live, results, hasPending, submit, recheck} = useTransferActionResults(action, targets)
+    const {affected, live, results, hasPending, submit, recheck} = useTransferActionResults(action, targets, close)
     const secondsLeft = useTransferActionAutoClose({results, targetCount: targets.length, busy, close})
     const skipped = targets.length - affected.length
     const dangerous = action === 'delete'

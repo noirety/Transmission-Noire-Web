@@ -25,7 +25,7 @@ export default function MobileOperations({action, targetIds, global, close}) {
         const idSet = new Set(targetIds)
         return rows.filter((row) => idSet.has(row.hash_string))
     })
-    const {affected, live, results, hasPending, submit, recheck} = useTransferActionResults(action, targets)
+    const {affected, live, results, hasPending, submit, recheck} = useTransferActionResults(action, targets, close)
     const secondsLeft = useTransferActionAutoClose({results, targetCount: targetIds.length, busy, close})
     const first = targets[0]
     const [value, setValue] = useState(action === 'rename' ? first?.name || '' : first?.download_dir || '')

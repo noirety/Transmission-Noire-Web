@@ -4,7 +4,7 @@ import {useWorkspace} from '../workspace/WorkspaceContext.jsx'
 import {eligible} from './transferActions.js'
 import {confirmTransferAction, readTransferResults} from './transferResults.js'
 
-export function useTransferActionResults(action, targets) {
+export function useTransferActionResults(action, targets, close) {
     const {rows, write} = useWorkspace()
     const [results, setResults] = useState(null)
     const candidates = new Set(results
@@ -13,6 +13,14 @@ export function useTransferActionResults(action, targets) {
     const live = rows.filter((row) => candidates.has(row.hash_string) && eligible(action, row))
     const affected = results ? results.flatMap(({before}) => before ? [before] : []) : live
     const hasPending = !!results?.some(({state}) => state === 'pending')
+
+    function applyResults(next) {
+        if (action === 'labels' && targets.length === 1 && next[0]?.state === 'confirmed') {
+            close()
+            return
+        }
+        setResults(next)
+    }
 
     async function submit(options) {
         if (!live.length) return
@@ -25,16 +33,18 @@ export function useTransferActionResults(action, targets) {
                     .map((row) => ({hash: row.hash_string, name: row.name, state: 'skipped'})),
             ]
         })
-        if (ok) setResults(next)
+        if (ok) applyResults(next)
     }
 
     async function recheck() {
         if (!hasPending) return
-        await write(async () => {
+        let next
+        const ok = await write(async () => {
             const pending = results.filter(({state}) => state === 'pending')
             const updates = new Map((await readTransferResults(rpc, action, pending)).map((item) => [item.hash, item]))
-            setResults(results.map((item) => updates.get(item.hash) ?? item))
+            next = results.map((item) => updates.get(item.hash) ?? item)
         })
+        if (ok) applyResults(next)
     }
 
     return {affected, live, results, hasPending, submit, recheck}

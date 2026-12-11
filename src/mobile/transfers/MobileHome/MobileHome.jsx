@@ -110,7 +110,8 @@ export default function MobileHome({openDesktop}) {
         if (!ready || busy || !targets.length) return
         const needsInput = requiresTransferActionInput(key)
         if (!singleSelected || targets.length !== 1 || needsInput) {
-            openOperation({key, ids: targets.map((row) => row.hash_string), global}, fromMenu && !needsInput)
+            const replaceMenu = fromMenu && (!needsInput || (key === 'labels' && targets.length === 1))
+            openOperation({key, ids: targets.map((row) => row.hash_string), global}, replaceMenu)
             return
         }
 

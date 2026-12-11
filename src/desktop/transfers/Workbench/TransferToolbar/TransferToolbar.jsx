@@ -3,6 +3,7 @@ import {Button, Dropdown, Input} from 'antd'
 import {
     CaretRightOutlined,
     FilterOutlined,
+    MoreOutlined,
     OrderedListOutlined,
     PauseOutlined,
     SearchOutlined,
@@ -18,6 +19,7 @@ export default function TransferToolbar({
                                             canAct, onAction, clear, changeSort, changeFilter
                                         }) {
     const {t, rows} = useWorkspace()
+    const moreLabel = t('更多', 'More')
     const queueItems = queueActions.map((key) => ({key, label: labels[key], disabled: !canAct(key)}))
     return (
         <div className={styles.listHead}>
@@ -59,7 +61,8 @@ export default function TransferToolbar({
                     {labels.announce}
                 </Button>
                 <Dropdown trigger={['click']} menu={{items: queueItems, onClick: ({key}) => onAction(key)}}>
-                    <Button size="small" aria-haspopup="menu">{t('更多', 'More')}</Button>
+                    <Button size="small" icon={<MoreOutlined aria-hidden="true"/>} title={moreLabel}
+                            aria-label={moreLabel} aria-haspopup="menu"/>
                 </Dropdown>
             </div>
             <div className={styles.commandMeta}>
