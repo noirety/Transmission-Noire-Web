@@ -1,5 +1,5 @@
 import React, {useState} from 'react'
-import {Alert, Form, InputNumber, Select} from 'antd'
+import {Alert, AutoComplete, Form, Input} from 'antd'
 import {Dialog} from '../../components/Dialog/Dialog.jsx'
 import {rpc} from '../../../common/api/workspaceRequests.js'
 import {useWorkspace} from '../../../common/workspace/WorkspaceContext.jsx'
@@ -14,8 +14,7 @@ const rateValues = [50, 100, 250, 500, 1000, 2500, 5000, 10000]
 export default function Limits({close}) {
     const {session, t, ready, busy, write} = useWorkspace(),
         [base] = useState(session),
-        [draft, setDraft] = useState(session),
-        [custom, setCustom] = useState({})
+        [draft, setDraft] = useState(session)
     const [issue, setIssue] = useState('')
     const set = (k, v) => setDraft((d) => ({...d, [k]: v}))
     const days = speedLimitDays(t)
@@ -23,41 +22,36 @@ export default function Limits({close}) {
     function rate(dir, alt) {
         const key = (alt ? 'alt_speed_' : 'speed_limit_') + dir,
             enabled = key + '_enabled'
-        const options = unique([...rateValues, session[key], draft[key]].filter(Number.isFinite))
+        const unlimited = t('不限速', 'Unlimited')
+        const disabledLimit = !alt && !draft[enabled]
+        const options = unique([...rateValues, base[key]].filter(Number.isFinite))
             .sort((a, b) => a - b)
-            .map((v) => ({value: v, label: v >= 1000 ? v / 1000 + ' MB/s' : v + ' kB/s'}))
-        if (!alt) options.unshift({value: 'off', label: t('不限速', 'Unlimited')})
-        options.push({value: 'custom', label: t('自定义…', 'Custom…')})
+            .map((v) => ({value: String(v), label: v >= 1000 ? v / 1000 + ' MB/s' : v + ' kB/s'}))
+        if (!alt) options.unshift({value: unlimited, label: unlimited})
         return (
             <Form.Item
-                label={dir === 'down' ? t('下载限速', 'Download limit') : t('上传限速', 'Upload limit')}
+                label={(dir === 'down' ? t('下载限速', 'Download limit') : t('上传限速', 'Upload limit')) + ' (kB/s)'}
                 key={key}
             >
-                <Select
+                <AutoComplete
                     virtual={false}
+                    defaultActiveFirstOption={false}
                     aria-label={
                         (alt ? t('临时', 'Alternative ') : t('常规', 'Normal ')) +
                         (dir === 'down' ? t('下载限速', 'download limit') : t('上传限速', 'upload limit'))
                     }
-                    value={custom[key] ? 'custom' : !alt && !draft[enabled] ? 'off' : draft[key]}
+                    value={disabledLimit ? '' : String(draft[key] ?? '')}
+                    placeholder={disabledLimit ? unlimited : undefined}
                     options={options}
-                    onChange={(v) => {
-                        setCustom((o) => ({...o, [key]: v === 'custom'}))
-                        if (!alt) set(enabled, v !== 'off')
-                        if (v === 'off') set(key, base[key])
-                        if (typeof v === 'number') set(key, v)
+                    onFocus={(event) => event.target.select()}
+                    onChange={(value = '') => {
+                        const off = !alt && value === unlimited
+                        if (!alt) set(enabled, !off)
+                        set(key, off ? base[key] : /^\d+$/.test(value) ? Number(value) : value)
                     }}
-                />
-                {custom[key] && (
-                    <InputNumber
-                        aria-label="kB/s"
-                        addonAfter="kB/s"
-                        min={0}
-                        precision={0}
-                        value={draft[key]}
-                        onChange={(v) => set(key, v)}
-                    />
-                )}
+                >
+                    <Input inputMode="numeric"/>
+                </AutoComplete>
             </Form.Item>
         )
     }
