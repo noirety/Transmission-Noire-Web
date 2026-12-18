@@ -26,7 +26,7 @@ export function Footer({openLimits, toggleAlt}) {
             : session['speed_limit_' + dir + '_enabled']
                 ? session['speed_limit_' + dir]
                 : null
-        return cap == null ? '' : `(${alt ? t('临时限 ', 'alt ') : t('限 ', 'limit ')}${speed(cap * 1000)})`
+        return cap == null ? '' : `(${t('限 ', alt ? 'alt ' : 'limit ')}${speed(cap * 1000)})`
     }
 
     return (

@@ -1,3 +1,5 @@
+import {normalizeTrackerResults} from '../transfers/trackers.js'
+
 // The UI uses Transmission 4.1 field names on both protocols.
 const dash = (key) => key.replaceAll('_', '-')
 const camel = (key) => key.replace(/_([a-z])/g, (_, c) => c.toUpperCase())
@@ -105,6 +107,7 @@ export class TransmissionRPC {
                     ),
                 )
             const response = modern ? data.result : normalize(data.arguments)
+            if (method === 'torrent_get') response?.torrents?.forEach(normalizeTrackerResults)
             if (response?.encryption === 'tolerated') response.encryption = 'allowed'
             return response
         }
