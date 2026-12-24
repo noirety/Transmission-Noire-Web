@@ -1,12 +1,22 @@
 export const dash = '—'
 
-export function bytes(n) {
+const sizeUnits = ['B', 'KiB', 'MiB', 'GiB', 'TiB', 'PiB']
+
+const speedUnits = ['B/s', 'kB/s', 'MB/s', 'GB/s', 'TB/s', 'PB/s']
+
+function formatQuantity(n, base, units) {
     if (n == null || n < 0 || !Number.isFinite(n)) return dash
-    const i = n ? Math.min(5, Math.floor(Math.log(n) / Math.log(1000))) : 0
-    return Number((n / 1000 ** i).toFixed(i ? 2 : 0)) + ' ' + ['B', 'kB', 'MB', 'GB', 'TB', 'PB'][i]
+    let i = 0
+    while (n >= base && i < units.length - 1) {
+        n /= base
+        i++
+    }
+    return Number(n.toFixed(i ? 2 : 0)) + ' ' + units[i]
 }
 
-export const speed = (n) => (n == null ? dash : bytes(n) + '/s')
+export const bytes = (n) => formatQuantity(n, 1024, sizeUnits)
+
+export const speed = (n) => formatQuantity(n, 1000, speedUnits)
 
 export const ratio = (n) => (n === -2 || n === Infinity ? '∞' : n >= 0 && n != null ? n.toFixed(2) : dash)
 
