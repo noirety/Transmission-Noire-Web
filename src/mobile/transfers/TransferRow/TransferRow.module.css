@@ -78,7 +78,7 @@
 
 .transferProgress :global(.adm-progress-bar) {
     --track-width: 4px;
-    --fill-color: var(--theme-info);
+    --fill-color: var(--theme-download);
     --track-color: var(--mobile-rule);
 }
 
@@ -151,7 +151,7 @@
 }
 
 .transferState[data-status='downloading'] {
-    color: var(--theme-info);
+    color: var(--theme-download);
 }
 
 .transferState[data-status='seeding'] {

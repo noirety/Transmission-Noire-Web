@@ -13,7 +13,7 @@
     --selected: var(--theme-selected);
     --selected-hover: var(--theme-selected-hover);
     --scroll-thumb: var(--theme-control-border);
-    --download: var(--theme-info);
+    --download: var(--theme-download);
     --upload: var(--theme-upload);
     --success: var(--theme-success);
     --success-bg: var(--theme-success-bg);
